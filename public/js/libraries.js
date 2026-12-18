@@ -6,6 +6,7 @@ const addStyle = href => {
 };
 
 export const ensureUiLibraries = () => {
+  if (location.pathname.startsWith('/admin/')) return;
   document.documentElement.dataset.theme = 'tactical';
   addStyle('/css/tailwind-build.css');
   addStyle('/vendor/swiper.min.css');

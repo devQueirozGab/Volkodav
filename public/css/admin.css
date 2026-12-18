@@ -20,12 +20,31 @@
   --ad-radius-sm: 6px;
 }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 body.admin-body {
   margin: 0;
   background: var(--ad-canvas);
   color: var(--ad-text);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+.toast {
+  position: fixed;
+  z-index: 50;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: 360px;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--ad-radius-sm);
+  border-left: 3px solid var(--ad-crimson);
+  background: var(--ad-text);
+  color: var(--ad-canvas);
+  font: 500 0.78rem 'IBM Plex Mono', monospace;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
 }
 
 /* Layout principal: Sidebar fixa + Área de conteúdo */
