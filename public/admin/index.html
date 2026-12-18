@@ -3,118 +3,167 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b0b0a">
+  <meta name="theme-color" content="#090908">
   <meta name="robots" content="noindex, nofollow">
-  <title>Painel — VOLKODAV</title>
+  <title>Dashboard — VOLKODAV</title>
   <link rel="icon" type="image/jpeg" href="/img/volkodav-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/volkodav.css">
   <link rel="stylesheet" href="/css/admin.css">
 </head>
-<body>
-  <header class="top">
-    <div class="wrap nav-shell">
-      <a class="logo" href="/admin/">
-        <img class="logo-img" src="/img/volkodav-logo.jpg" alt="VOLKODAV">
-        <span>VOLKODAV</span>
+<body class="admin-body">
+  <div class="ad-layout">
+    <aside class="ad-sidebar" aria-label="Navegação administrativa">
+      <a class="ad-brand" href="/admin/">
+        <img src="/img/volkodav-logo.jpg" alt="VOLKODAV">
+        <div class="ad-brand__text">
+          <strong>VOLKODAV</strong>
+          <small>Admin Console</small>
+        </div>
       </a>
-      <nav>
-        <a class="active" href="/admin/">Painel</a>
-        <a href="/admin/manage.html">Catálogo CMS</a>
-        <a href="/catalog.html">Ver site</a>
-      </nav>
-      <div class="shop-nav-tools">
-        <button class="btn ghost small" id="out" type="button">Sair</button>
+
+      <div class="ad-nav-group">
+        <span class="ad-nav-label">Visão Geral</span>
+        <a class="ad-nav-link is-active" href="/admin/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="ad-nav-link" href="/admin/manage.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span>Catálogo &amp; CMS</span>
+        </a>
       </div>
-    </div>
-  </header>
 
-  <main>
-    <section class="admin-shell">
-      <div class="wrap">
-        <div class="admin-topbar">
-          <div>
-            <p class="eyebrow mono">CENTRAL DO PROPRIETÁRIO</p>
-            <h1>Painel de gestão</h1>
-          </div>
-          <div class="admin-actions">
-            <div class="admin-period" role="group" aria-label="Período dos gráficos">
-              <button type="button" data-days="7">7 dias</button>
-              <button type="button" data-days="14">14 dias</button>
-              <button type="button" data-days="30" class="active">30 dias</button>
-            </div>
-            <a class="btn small" href="/admin/manage.html">Gerenciar catálogo <span>↗</span></a>
-            <button class="btn ghost small" id="export-csv" type="button">Exportar CSV</button>
-            <button class="btn ghost small" id="export-json" type="button">Exportar JSON</button>
+      <div class="ad-nav-group">
+        <span class="ad-nav-label">Atalhos</span>
+        <a class="ad-nav-link" href="/catalog.html" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span>Ver loja pública</span>
+        </a>
+        <button class="ad-nav-link" id="nav-export-csv" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Exportar CSV</span>
+        </button>
+      </div>
+
+      <div class="ad-sidebar__footer">
+        <div class="ad-user">
+          <div class="ad-avatar" id="admin-avatar">VD</div>
+          <div class="ad-user__info">
+            <strong id="admin-email">Administrador</strong>
+            <small>Sessão protegida</small>
           </div>
         </div>
+        <button class="ad-btn ad-btn--ghost" id="out" type="button" style="width:100%;justify-content:center;">Sair da conta</button>
+      </div>
+    </aside>
 
-        <div id="analytics-banner" class="admin-notice-banner" hidden>
-          Os gráficos de <strong>acessos</strong> e <strong>solicitações por WhatsApp</strong> ainda não foram ativados no banco. Execute <code>db/migrations/003_analytics_events.sql</code> no SQL Editor do Supabase para começar a coletar as métricas (sem armazenar IPs ou dados pessoais).
+    <div class="ad-main">
+      <header class="ad-topbar">
+        <div class="ad-topbar__left">
+          <span class="ad-topbar__crumb">VOLKODAV / VISÃO EXECUTIVA</span>
+          <h1 class="ad-topbar__title">Painel de Gestão</h1>
+        </div>
+        <div class="ad-topbar__right">
+          <div class="ad-segmented" role="group" aria-label="Período dos gráficos">
+            <button type="button" data-days="7">7D</button>
+            <button type="button" data-days="14">14D</button>
+            <button type="button" data-days="30" class="active">30D</button>
+          </div>
+          <button class="ad-btn ad-btn--ghost" id="export-json" type="button">JSON</button>
+          <a class="ad-btn" href="/admin/manage.html">+ Gerenciar acervo</a>
+        </div>
+      </header>
+
+      <main class="ad-content">
+        <div id="analytics-banner" class="ad-banner" hidden>
+          <span>Os gráficos de <strong>acessos</strong> e <strong>solicitações por WhatsApp</strong> aguardam a criação da tabela de métricas. Execute <code>db/migrations/003_analytics_events.sql</code> no SQL Editor do Supabase para ativá-los (sem salvar IPs ou dados pessoais).</span>
         </div>
 
-        <section class="kpi-grid" id="kpis" aria-label="Indicadores principais">
-          <div class="kpi-card"><span class="kpi-card__label">Carregando…</span><strong class="kpi-card__value">—</strong></div>
+        <section class="ad-kpi-grid" id="kpis" aria-label="Indicadores principais">
+          <div class="ad-kpi"><span class="ad-kpi__label">Carregando indicadores…</span><strong class="ad-kpi__value">—</strong></div>
         </section>
 
-        <div class="dash-grid">
-          <section class="dash-card">
-            <div class="dash-card__head">
-              <h2>Acessos × Solicitações WhatsApp</h2>
-              <div class="dash-legend">
-                <span><i class="dash-dot dash-dot--views"></i>Acessos</span>
-                <span><i class="dash-dot dash-dot--wa"></i>WhatsApp</span>
+        <section class="ad-grid-charts">
+          <article class="ad-card">
+            <div class="ad-card__head">
+              <div>
+                <h2 class="ad-card__title">Acessos × Solicitações WhatsApp</h2>
+                <span class="ad-card__sub" id="traffic-sub">Evolução diária no período selecionado</span>
+              </div>
+              <div class="ad-legend">
+                <span><i style="background:#f1efe9"></i>Acessos</span>
+                <span><i style="background:#c83b31"></i>WhatsApp</span>
               </div>
             </div>
-            <div class="chart-wrap" id="chart-traffic"></div>
-          </section>
-
-          <section class="dash-card">
-            <div class="dash-card__head">
-              <h2>Peças por categoria</h2>
+            <div class="ad-card__body">
+              <div class="ad-chart-wrap" id="chart-traffic"></div>
             </div>
-            <div class="bar-list" id="chart-categories"></div>
-          </section>
-        </div>
+          </article>
 
-        <div class="dash-grid dash-grid--equal">
-          <section class="dash-card">
-            <div class="dash-card__head">
-              <h2>Peças em evidência (métricas)</h2>
+          <article class="ad-card">
+            <div class="ad-card__head">
+              <div>
+                <h2 class="ad-card__title">Distribuição por categoria</h2>
+                <span class="ad-card__sub">Proporção atual do acervo</span>
+              </div>
             </div>
-            <div id="top-items"></div>
-          </section>
+            <div class="ad-card__body" id="chart-categories"></div>
+          </article>
+        </section>
 
-          <section class="dash-card">
-            <div class="dash-card__head">
-              <h2>Saúde do acervo</h2>
-              <a class="text-link" href="/admin/manage.html">Revisar no CMS →</a>
+        <section class="ad-grid-2">
+          <article class="ad-card">
+            <div class="ad-card__head">
+              <div>
+                <h2 class="ad-card__title">Peças com mais interesse</h2>
+                <span class="ad-card__sub">Visualizações e cliques para WhatsApp</span>
+              </div>
             </div>
-            <div class="health-list" id="catalog-health"></div>
-          </section>
-        </div>
+            <div class="ad-table-wrap" id="top-items"></div>
+          </article>
 
-        <div class="dash-grid dash-grid--equal">
-          <section class="dash-card">
-            <div class="dash-card__head">
-              <h2>Últimas peças cadastradas</h2>
+          <article class="ad-card">
+            <div class="ad-card__head">
+              <div>
+                <h2 class="ad-card__title">Saúde do acervo</h2>
+                <span class="ad-card__sub">Checklist de qualidade das fichas</span>
+              </div>
+              <a class="ad-card__link" href="/admin/manage.html">Revisar no CMS →</a>
             </div>
-            <div id="latest-items"></div>
-          </section>
+            <div class="ad-card__body">
+              <div class="ad-health-grid" id="catalog-health"></div>
+            </div>
+          </article>
+        </section>
 
-          <section class="dash-card">
-            <div class="dash-card__head">
-              <h2>Atividade administrativa</h2>
+        <section class="ad-grid-2">
+          <article class="ad-card">
+            <div class="ad-card__head">
+              <div>
+                <h2 class="ad-card__title">Últimas peças cadastradas</h2>
+                <span class="ad-card__sub">Adições recentes ao catálogo</span>
+              </div>
             </div>
-            <div id="act"></div>
-          </section>
-        </div>
-      </div>
-    </section>
-  </main>
+            <div class="ad-table-wrap" id="latest-items"></div>
+          </article>
+
+          <article class="ad-card">
+            <div class="ad-card__head">
+              <div>
+                <h2 class="ad-card__title">Atividade administrativa</h2>
+                <span class="ad-card__sub">Trilha recente de auditoria</span>
+              </div>
+            </div>
+            <div class="ad-table-wrap" id="act"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
   <script type="module" src="/js/admin-dashboard.js"></script>
 </body>
 </html>

@@ -3,48 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b0b0a">
+  <meta name="theme-color" content="#090908">
   <meta name="robots" content="noindex, nofollow">
-  <title>Gerenciar — VOLKODAV</title>
+  <title>Catálogo &amp; CMS — VOLKODAV</title>
   <link rel="icon" type="image/jpeg" href="/img/volkodav-logo.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Bebas+Neue&family=Inter:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/shop.css">
   <link rel="stylesheet" href="/css/volkodav.css">
   <link rel="stylesheet" href="/css/admin.css">
 </head>
-<body>
-  <header class="top">
-    <div class="wrap nav-shell">
-      <a class="logo" href="/admin/">
-        <img class="logo-img" src="/img/volkodav-logo.jpg" alt="VOLKODAV">
-        <span>VOLKODAV</span>
+<body class="admin-body">
+  <div class="ad-layout">
+    <aside class="ad-sidebar" aria-label="Navegação administrativa">
+      <a class="ad-brand" href="/admin/">
+        <img src="/img/volkodav-logo.jpg" alt="VOLKODAV">
+        <div class="ad-brand__text">
+          <strong>VOLKODAV</strong>
+          <small>Admin Console</small>
+        </div>
       </a>
-      <nav>
-        <a href="/admin/">Painel</a>
-        <a href="/catalog.html">Ver site</a>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <section class="record-page">
-      <div class="wrap">
-        <div class="admin-head"><div><p class="eyebrow mono">CMS / CONTROLE DE CONTEÚDO</p><h2>Gerenciar catálogo</h2></div><button class="btn ghost" id="logout">Sair</button></div>
-        <div class="tools"><button class="btn" id="items-tab" type="button">Itens</button><button class="btn ghost" id="cats-tab" type="button">Categorias</button><button class="btn ghost" id="new" type="button">+ Novo registro</button></div>
-        <div class="cms-toolbar" id="cms-toolbar">
-          <input id="cms-search" type="search" placeholder="Filtrar por nome ou código…" aria-label="Filtrar registros">
-          <select id="cms-cat-filter" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option></select>
-          <button class="btn ghost small" id="cms-clear" type="button">Limpar filtro</button>
-        </div>
-        <p class="mono" id="notice" role="status" aria-live="polite"></p>
-        <div id="listing"></div>
-        <div id="editor" class="admin-editor" hidden>
-          <div class="admin-head"><h2 id="form-title">Novo item</h2><button class="btn ghost" id="cancel" type="button">Fechar</button></div>
-          <form id="record-form"><div id="fields" class="admin-fields"></div><div class="tools"><button class="btn" type="submit">Salvar registro</button><button class="btn ghost" id="cancel-bottom" type="button">Cancelar</button></div></form>
-        </div>
+
+      <div class="ad-nav-group">
+        <span class="ad-nav-label">Visão Geral</span>
+        <a class="ad-nav-link" href="/admin/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="ad-nav-link is-active" href="/admin/manage.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span>Catálogo &amp; CMS</span>
+        </a>
       </div>
-    </section>
-  </main>
+
+      <div class="ad-nav-group">
+        <span class="ad-nav-label">Atalhos</span>
+        <a class="ad-nav-link" href="/catalog.html" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span>Ver loja pública</span>
+        </a>
+        <a class="ad-nav-link" href="/api/admin/export?format=csv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Exportar CSV</span>
+        </a>
+      </div>
+
+      <div class="ad-sidebar__footer">
+        <div class="ad-user">
+          <div class="ad-avatar" id="admin-avatar">VD</div>
+          <div class="ad-user__info">
+            <strong id="admin-email">Administrador</strong>
+            <small>Sessão protegida</small>
+          </div>
+        </div>
+        <button class="ad-btn ad-btn--ghost" id="logout" type="button" style="width:100%;justify-content:center;">Sair da conta</button>
+      </div>
+    </aside>
+
+    <div class="ad-main">
+      <header class="ad-topbar">
+        <div class="ad-topbar__left">
+          <span class="ad-topbar__crumb">VOLKODAV / CMS</span>
+          <h1 class="ad-topbar__title">Gerenciar Catálogo</h1>
+        </div>
+        <div class="ad-topbar__right">
+          <div class="ad-segmented" role="tablist" aria-label="Tipo de registro">
+            <button id="items-tab" class="active" type="button">Itens</button>
+            <button id="cats-tab" class="ghost" type="button">Categorias</button>
+          </div>
+          <button class="ad-btn" id="new" type="button">+ Novo item</button>
+        </div>
+      </header>
+
+      <main class="ad-content">
+        <div class="cms-toolbar" id="cms-toolbar">
+          <input id="cms-search" type="search" placeholder="Filtrar por nome, código ou descrição…" aria-label="Filtrar registros">
+          <select id="cms-cat-filter" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option></select>
+          <button class="ad-btn ad-btn--ghost" id="cms-clear" type="button">Limpar filtro</button>
+        </div>
+
+        <p class="mono" id="notice" role="status" aria-live="polite" style="color:var(--ad-muted);margin:0;"></p>
+        <div id="listing"></div>
+
+        <div id="editor" class="admin-editor" hidden>
+          <div class="admin-head"><h2 id="form-title">Novo item</h2><button class="ad-btn ad-btn--ghost" id="cancel" type="button">Fechar</button></div>
+          <form id="record-form">
+            <div id="fields" class="admin-fields"></div>
+            <div class="tools"><button class="ad-btn" type="submit">Salvar registro</button><button class="ad-btn ad-btn--ghost" id="cancel-bottom" type="button">Cancelar</button></div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
   <script type="module" src="/js/admin-manage.js"></script>
 </body>
 </html>
