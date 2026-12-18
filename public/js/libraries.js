@@ -15,6 +15,7 @@ export const ensureUiLibraries = () => {
   addStyle('/css/purchase.css');
   addStyle('/css/products.css');
   addStyle('/css/selects.css');
+  addStyle('/css/volkodav.css');
 };
 
 export const loadScript = src => new Promise((resolve, reject) => {

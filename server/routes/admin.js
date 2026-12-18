@@ -11,7 +11,13 @@ adminRouter.use(requireAdmin, csrf);
 const uuid = (req, res, next) => /^[0-9a-f-]{36}$/i.test(req.params.id) ? next() : res.status(400).json({ error: 'ID inválido.' });
 const GENERIC = 'Não foi possível concluir a operação.';
 // Protege o endpoint de upload contra abuso; o express.raw abaixo também limita cada arquivo a 8 MB.
-const uploadLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false });
+const uploadLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  keyGenerator: req => req.get('cf-connecting-ip') || req.ip,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false
+});
 const wrap = fn => async (req, res) => { try { await fn(req, res); } catch (e) {
   const detail = String(e?.message || '');
   if (/price_cents|\boptions\b/i.test(detail)) return res.status(503).json({ error: 'O banco ainda não recebeu a atualização de carrinho. Execute db/migrations/002_cart_and_options.sql no SQL Editor do Supabase e tente novamente.' });
@@ -22,6 +28,25 @@ const wrap = fn => async (req, res) => { try { await fn(req, res); } catch (e) {
 const ok = r => { if (r.error) throw new Error(r.error.message); return r.data; };
 const safe = (fn, b) => { try { return fn(b); } catch (e) { e.safe = true; throw e; } };
 
+const extractMediaPath = imageUrl => {
+  if (typeof imageUrl !== 'string') return null;
+  const marker = '/storage/v1/object/public/media/';
+  const index = imageUrl.indexOf(marker);
+  if (index === -1) return null;
+  const raw = imageUrl.slice(index + marker.length).split('?')[0];
+  return raw ? decodeURIComponent(raw) : null;
+};
+
+const cleanupOrphanMedia = async urls => {
+  const paths = [...new Set(urls.map(extractMediaPath).filter(Boolean))];
+  if (!paths.length) return;
+  try {
+    await service.storage.from('media').remove(paths);
+  } catch (err) {
+    console.warn('[storage] Falha ao remover imagens antigas:', err?.message || 'unknown_error');
+  }
+};
+
 adminRouter.get('/stats', wrap(async (_q, res) => {
   const [i, c, a, l] = await Promise.all([service.from('items').select('id', { count: 'exact', head: true }), service.from('categories').select('id', { count: 'exact', head: true }),
     service.from('items').select('id,name,created_at').order('created_at', { ascending: false }).limit(5), service.from('audit_log').select('*').order('created_at', { ascending: false }).limit(10)]);
@@ -30,14 +55,40 @@ adminRouter.get('/stats', wrap(async (_q, res) => {
 
 for (const [table, clean] of [['items', cleanItem], ['categories', cleanCategory]]) {
   adminRouter.post(`/${table}`, wrap(async (req, res) => { const d = ok(await service.from(table).insert(safe(clean, req.body)).select().single()); await audit(req, 'create', table, d.id); res.status(201).json(d); }));
-  adminRouter.put(`/${table}/:id`, uuid, wrap(async (req, res) => { const d = ok(await service.from(table).update(safe(clean, req.body)).eq('id', req.params.id).select().single()); await audit(req, 'update', table, d.id); res.json(d); }));
+  adminRouter.put(`/${table}/:id`, uuid, wrap(async (req, res) => {
+    const cleaned = safe(clean, req.body);
+    const prev = table === 'items'
+      ? (await service.from('items').select('main_image,gallery').eq('id', req.params.id).maybeSingle()).data
+      : (await service.from('categories').select('image').eq('id', req.params.id).maybeSingle()).data;
+    const d = ok(await service.from(table).update(cleaned).eq('id', req.params.id).select().single());
+    if (prev) {
+      const oldUrls = table === 'items' ? [prev.main_image, ...(Array.isArray(prev.gallery) ? prev.gallery : [])] : [prev.image];
+      const newSet = new Set(table === 'items' ? [cleaned.main_image, ...(Array.isArray(cleaned.gallery) ? cleaned.gallery : [])] : [cleaned.image]);
+      await cleanupOrphanMedia(oldUrls.filter(u => u && !newSet.has(u)));
+    }
+    await audit(req, 'update', table, d.id);
+    res.json(d);
+  }));
 }
-adminRouter.delete('/items/:id', uuid, wrap(async (req, res) => { ok(await service.from('items').delete().eq('id', req.params.id).select()); await audit(req, 'delete', 'items', req.params.id); res.json({ ok: true }); }));
+adminRouter.delete('/items/:id', uuid, wrap(async (req, res) => {
+  const deleted = ok(await service.from('items').delete().eq('id', req.params.id).select());
+  if (Array.isArray(deleted) && deleted.length) {
+    const urls = deleted.flatMap(item => [item.main_image, ...(Array.isArray(item.gallery) ? item.gallery : [])]);
+    await cleanupOrphanMedia(urls);
+  }
+  await audit(req, 'delete', 'items', req.params.id);
+  res.json({ ok: true });
+}));
 adminRouter.delete('/categories/:id', uuid, wrap(async (req, res) => {
   const { count, error } = await service.from('items').select('id', { count: 'exact', head: true }).eq('category_id', req.params.id);
   if (error) throw new Error(error.message);
   if (count > 0) return res.status(409).json({ error: `Esta categoria possui ${count} item(ns). Mova ou exclua os itens antes de excluí-la.` });
-  ok(await service.from('categories').delete().eq('id', req.params.id).select()); await audit(req, 'delete', 'categories', req.params.id); res.json({ ok: true });
+  const deleted = ok(await service.from('categories').delete().eq('id', req.params.id).select());
+  if (Array.isArray(deleted) && deleted.length) {
+    await cleanupOrphanMedia(deleted.map(cat => cat.image));
+  }
+  await audit(req, 'delete', 'categories', req.params.id);
+  res.json({ ok: true });
 }));
 
 

@@ -1,0 +1,568 @@
+/* VOLKODAV — Tema Obsidian / Prata Envelhecida / Carmesim */
+:root {
+  --bg: #0b0b0a;
+  --bg-deep: #070707;
+  --panel: #111110;
+  --panel-elev: #151513;
+  --line: #232321;
+  --line-strong: #32322f;
+  --soft: #8c8984;
+  --fg: #efede8;
+  --muted: #a8a49c;
+  --accent: #c0382e;
+  --accent-dim: #7d241d;
+  --hd: 'Barlow Condensed', 'Bebas Neue', Impact, sans-serif;
+  --tx: 'Inter', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--tx);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 72% 45%, rgba(255, 255, 255, 0.035), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 20% 70%, rgba(255, 255, 255, 0.02), transparent 60%);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--fg);
+}
+
+/* Ornamento geométrico losango carmesim */
+.vd-diamond {
+  position: relative;
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border: 1px solid var(--accent);
+  transform: rotate(45deg);
+}
+.vd-diamond::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: var(--accent);
+}
+.vd-diamond--dot {
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border: 0;
+}
+.vd-diamond--dot::after {
+  display: none;
+}
+
+/* Header */
+.top {
+  background: rgba(11, 11, 10, 0.92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+.nav-shell {
+  height: 76px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2rem;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--tx);
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.36em;
+  color: var(--fg);
+  text-transform: uppercase;
+  padding-right: 1.75rem;
+  border-right: 1px solid var(--line);
+  height: 36px;
+}
+.logo-img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  filter: contrast(1.08);
+}
+.top nav {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.8rem);
+  font: 400 0.72rem var(--tx);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.top nav a {
+  position: relative;
+  padding-block: 8px;
+  transition: color 0.2s;
+}
+.top nav a:hover,
+.top nav a.active {
+  color: var(--fg);
+}
+.top nav a.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* Ferramentas do topo (Busca + Carrinho) */
+.shop-nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.shop-nav-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  height: 36px;
+  padding: 0 1.15rem;
+  background: transparent;
+  border: 0;
+  color: var(--fg);
+  font: 400 0.7rem var(--tx);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.shop-nav-button:hover {
+  color: var(--muted);
+}
+.shop-nav-button--cart {
+  border-left: 1px solid var(--line);
+  padding-right: 0;
+}
+.shop-nav-button--cart b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding-inline: 5px;
+  background: var(--fg);
+  color: var(--bg);
+  font: 600 0.72rem var(--mono);
+  letter-spacing: 0;
+}
+.shop-nav-button--search i {
+  font-style: normal;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+/* Hero principal — layout split idêntico à referência VOLKODAV */
+.vd-hero {
+  position: relative;
+  min-height: calc(100svh - 76px);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 74% 48%, rgba(255, 255, 255, 0.045), rgba(11, 11, 10, 0) 48%),
+    var(--bg);
+}
+.vd-hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+.vd-hero__grid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+.vd-hero__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2.2rem, 5vh, 3.8rem) clamp(1.5rem, 5vw, 5.2rem) clamp(2.5rem, 6vh, 4.5rem) clamp(1.25rem, 4vw, 4rem);
+  min-width: 0;
+}
+.vd-hero__kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--soft);
+  font: 400 0.68rem/1.45 var(--tx);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.vd-hero__kicker::after {
+  content: '';
+  width: clamp(48px, 7vw, 110px);
+  height: 1px;
+  background: var(--line-strong);
+  margin-left: 0.5rem;
+}
+.vd-hero__center {
+  margin-block: clamp(2.5rem, 6vh, 4.5rem) clamp(2rem, 4vh, 3rem);
+}
+.vd-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 1.1rem;
+  color: var(--muted);
+  font: 400 0.72rem var(--tx);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.vd-hero__eyebrow::after {
+  content: '';
+  width: clamp(56px, 9vw, 125px);
+  height: 1px;
+  background: var(--line-strong);
+}
+.vd-hero__title {
+  margin: 0;
+  font: 800 clamp(3.8rem, 7.6vw, 7.4rem)/0.88 var(--hd);
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.vd-hero__title em {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--fg);
+  font-style: normal;
+  font-weight: 700;
+  margin-right: 0.14em;
+}
+.vd-hero__lede {
+  max-width: 44ch;
+  margin: 1.85rem 0 2.5rem;
+  color: var(--muted);
+  font: 400 0.96rem/1.65 var(--tx);
+}
+.vd-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.95rem;
+  color: var(--fg);
+  font: 500 0.75rem var(--tx);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.vd-hero__cta:hover {
+  opacity: 0.85;
+}
+.vd-hero__cta:hover .vd-hero__cta-line {
+  width: 92px;
+}
+.vd-hero__cta-line {
+  position: relative;
+  display: inline-block;
+  width: 68px;
+  height: 1px;
+  background: var(--muted);
+  transition: width 0.25s ease;
+}
+.vd-hero__cta-arrow {
+  font-size: 0.95rem;
+  color: var(--fg);
+  margin-left: -0.45rem;
+}
+
+/* Lado direito do Hero: Brasão VOLKODAV com mira circular */
+.vd-hero__right {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(2rem, 5vw, 4rem);
+  overflow: hidden;
+}
+.vd-emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 490px);
+  aspect-ratio: 1;
+}
+.vd-emblem::before {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+.vd-emblem::after {
+  content: '';
+  position: absolute;
+  left: -14%;
+  right: -14%;
+  top: 50%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+.vd-emblem__axis {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  left: 50%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+.vd-emblem__mark-top,
+.vd-emblem__mark-bottom {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.vd-emblem__mark-top {
+  top: 1%;
+}
+.vd-emblem__mark-bottom {
+  bottom: 1%;
+}
+.vd-emblem__img {
+  position: relative;
+  z-index: 1;
+  width: 82%;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  filter: contrast(1.06) brightness(1.02);
+}
+
+/* Barra inferior do Hero */
+.vd-hero__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-top: 1px solid var(--line);
+  padding: 1.15rem clamp(1.25rem, 4vw, 4rem);
+  font: 400 0.7rem var(--tx);
+  letter-spacing: 0.22em;
+  color: var(--soft);
+  text-transform: uppercase;
+}
+.vd-hero__index {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.vd-hero__index-line {
+  display: inline-block;
+  width: 58px;
+  height: 1px;
+  background: var(--line-strong);
+}
+.vd-hero__pillars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+/* Botões globais no tema VOLKODAV */
+.btn {
+  background: var(--fg);
+  border: 1px solid var(--fg);
+  color: var(--bg);
+  font: 600 0.72rem var(--tx);
+  letter-spacing: 0.18em;
+  border-radius: 0;
+}
+.btn:hover {
+  background: transparent;
+  color: var(--fg);
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--fg);
+  border-color: var(--line-strong);
+}
+.btn.ghost:hover {
+  border-color: var(--fg);
+}
+.btn.danger {
+  border-color: var(--accent);
+  color: #f2a49d;
+}
+.btn.danger:hover {
+  background: var(--accent);
+  color: var(--fg);
+}
+
+/* Seções internas / Spec strip / Categorias / Produtos */
+.spec-strip,
+.protocol,
+.featured,
+.catalog-hero,
+.record-head,
+.spec-table td,
+.catalog-list,
+.catalog-row,
+footer {
+  border-color: var(--line);
+}
+.spec-strip .wrap > div {
+  border-color: var(--line);
+}
+.spec-strip strong,
+.split-heading h2,
+.section-head h2,
+.catalog-hero h1,
+.record-head h1,
+.legal-page h1,
+.admin-head h2 {
+  font-family: var(--hd);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.split-heading h2 em,
+.catalog-hero h1 em,
+.legal-page h1 em {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--fg);
+}
+.eyebrow {
+  color: var(--muted);
+  letter-spacing: 0.2em;
+}
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.65rem;
+  background: var(--accent);
+  transform: rotate(45deg);
+  vertical-align: middle;
+}
+.text-link {
+  border-color: var(--line-strong);
+  letter-spacing: 0.16em;
+  transition: border-color 0.2s, color 0.2s;
+}
+.text-link:hover {
+  border-color: var(--accent);
+  color: var(--fg);
+}
+
+.category-rail {
+  border-color: var(--line);
+  background: var(--line);
+}
+.category-card {
+  background: var(--panel);
+}
+.product-card {
+  background: var(--panel);
+  border-color: var(--line);
+  border-radius: 0;
+}
+.product-card:hover {
+  border-color: var(--line-strong);
+}
+.product-card__flag {
+  background: var(--accent);
+  color: var(--fg);
+  border-radius: 0;
+}
+.product-card__add,
+.product-card__view {
+  border-radius: 0;
+  letter-spacing: 0.14em;
+}
+
+.shop-dialog__panel {
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+}
+.toast {
+  background: var(--fg);
+  color: var(--bg);
+  border-left: 3px solid var(--accent);
+}
+
+/* Rodapé */
+footer {
+  background: var(--bg-deep);
+  border-top: 1px solid var(--line);
+  padding: 2.5rem 0;
+}
+.footer-grid .logo {
+  border-right: 0;
+  padding-right: 0;
+}
+.footer-meta small {
+  color: var(--soft);
+  font-size: 0.72rem;
+}
+
+/* Responsivo */
+@media (max-width: 960px) {
+  .vd-hero__grid {
+    grid-template-columns: 1fr;
+  }
+  .vd-hero__grid::before {
+    display: none;
+  }
+  .vd-hero__right {
+    border-top: 1px solid var(--line);
+    padding: 3rem 1.5rem;
+  }
+  .vd-emblem {
+    width: min(82vw, 340px);
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-shell {
+    height: 64px;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+  .logo {
+    border-right: 0;
+    padding-right: 0;
+    font-size: 0.78rem;
+    letter-spacing: 0.28em;
+  }
+  .top nav {
+    top: 63px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .vd-hero__title {
+    font-size: clamp(3.3rem, 15.5vw, 5.2rem);
+  }
+  .vd-hero__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .vd-hero__pillars {
+    flex-wrap: wrap;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+  }
+}
