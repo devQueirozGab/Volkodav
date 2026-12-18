@@ -72,10 +72,9 @@ for (const [table, clean] of [['items', cleanItem], ['categories', cleanCategory
 }
 adminRouter.delete('/items/:id', uuid, wrap(async (req, res) => {
   const deleted = ok(await service.from('items').delete().eq('id', req.params.id).select());
-  if (Array.isArray(deleted) && deleted.length) {
-    const urls = deleted.flatMap(item => [item.main_image, ...(Array.isArray(item.gallery) ? item.gallery : [])]);
-    await cleanupOrphanMedia(urls);
-  }
+  if (!Array.isArray(deleted) || !deleted.length) return res.status(404).json({ error: 'Item não encontrado.' });
+  const urls = deleted.flatMap(item => [item.main_image, ...(Array.isArray(item.gallery) ? item.gallery : [])]);
+  await cleanupOrphanMedia(urls);
   await audit(req, 'delete', 'items', req.params.id);
   res.json({ ok: true });
 }));
@@ -84,9 +83,8 @@ adminRouter.delete('/categories/:id', uuid, wrap(async (req, res) => {
   if (error) throw new Error(error.message);
   if (count > 0) return res.status(409).json({ error: `Esta categoria possui ${count} item(ns). Mova ou exclua os itens antes de excluí-la.` });
   const deleted = ok(await service.from('categories').delete().eq('id', req.params.id).select());
-  if (Array.isArray(deleted) && deleted.length) {
-    await cleanupOrphanMedia(deleted.map(cat => cat.image));
-  }
+  if (!Array.isArray(deleted) || !deleted.length) return res.status(404).json({ error: 'Categoria não encontrada.' });
+  await cleanupOrphanMedia(deleted.map(cat => cat.image));
   await audit(req, 'delete', 'categories', req.params.id);
   res.json({ ok: true });
 }));

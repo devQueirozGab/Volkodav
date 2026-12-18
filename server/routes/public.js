@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { anon } from '../lib/supabase.js';
 export const publicRouter = Router();
 const fail = res => res.status(500).json({ error: 'Erro ao carregar dados.' });
-const cachePublic = res => res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
+const cachePublic = res => res.set('Cache-Control', 'no-store');
 const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 publicRouter.get('/categories', async (_q, res) => {
