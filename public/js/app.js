@@ -4,6 +4,22 @@ import { mountShopUi } from './cart.js';
 ensureUiLibraries();
 mountShopUi();
 
+export const trackEvent = (event_type, extra = {}) => {
+  if (location.pathname.startsWith('/admin/')) return;
+  try {
+    fetch('/api/track', {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ event_type, path: location.pathname, ...extra })
+    }).catch(() => {});
+  } catch { /* ignora erro de rede */ }
+};
+
+if (!location.pathname.startsWith('/admin/') && !location.pathname.endsWith('/item.html')) {
+  trackEvent('page_view');
+}
+
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const api = async (url, opts = {}) => { const csrf = document.cookie.match(/csrf=([^;]+)/)?.[1]; const hasBody = opts.body !== undefined; const r = await fetch(url, { ...opts, credentials: 'same-origin', headers: { ...(hasBody && { 'Content-Type': 'application/json' }), ...(csrf && { 'x-csrf-token': csrf }), ...opts.headers }, body: hasBody && typeof opts.body !== 'string' ? JSON.stringify(opts.body) : opts.body }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'Erro inesperado.'); return d; };
 export const toast = m => { const t = Object.assign(document.createElement('div'), { className: 'toast', role: 'status', textContent: m }); document.body.append(t); setTimeout(() => t.remove(), 3500); };

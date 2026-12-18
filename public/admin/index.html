@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/volkodav.css">
+  <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body>
   <header class="top">
@@ -21,19 +22,96 @@
         <span>VOLKODAV</span>
       </a>
       <nav>
-        <a href="/admin/manage.html">CMS</a>
+        <a class="active" href="/admin/">Painel</a>
+        <a href="/admin/manage.html">Catálogo CMS</a>
         <a href="/catalog.html">Ver site</a>
       </nav>
+      <div class="shop-nav-tools">
+        <button class="btn ghost small" id="out" type="button">Sair</button>
+      </div>
     </div>
   </header>
+
   <main>
-    <section class="record-page">
+    <section class="admin-shell">
       <div class="wrap">
-        <p class="eyebrow mono">PAINEL / VISÃO GERAL</p>
-        <div class="admin-head"><h2>Painel<br>operacional</h2><button class="btn ghost" id="out">Sair</button></div>
-        <p id="st" class="mono">CARREGANDO…</p>
-        <div class="tools"><a class="btn" href="/admin/manage.html">Gerenciar catálogo <span>↗</span></a></div>
-        <div id="act" class="admin-editor"></div>
+        <div class="admin-topbar">
+          <div>
+            <p class="eyebrow mono">CENTRAL DO PROPRIETÁRIO</p>
+            <h1>Painel de gestão</h1>
+          </div>
+          <div class="admin-actions">
+            <div class="admin-period" role="group" aria-label="Período dos gráficos">
+              <button type="button" data-days="7">7 dias</button>
+              <button type="button" data-days="14">14 dias</button>
+              <button type="button" data-days="30" class="active">30 dias</button>
+            </div>
+            <a class="btn small" href="/admin/manage.html">Gerenciar catálogo <span>↗</span></a>
+            <button class="btn ghost small" id="export-csv" type="button">Exportar CSV</button>
+            <button class="btn ghost small" id="export-json" type="button">Exportar JSON</button>
+          </div>
+        </div>
+
+        <div id="analytics-banner" class="admin-notice-banner" hidden>
+          Os gráficos de <strong>acessos</strong> e <strong>solicitações por WhatsApp</strong> ainda não foram ativados no banco. Execute <code>db/migrations/003_analytics_events.sql</code> no SQL Editor do Supabase para começar a coletar as métricas (sem armazenar IPs ou dados pessoais).
+        </div>
+
+        <section class="kpi-grid" id="kpis" aria-label="Indicadores principais">
+          <div class="kpi-card"><span class="kpi-card__label">Carregando…</span><strong class="kpi-card__value">—</strong></div>
+        </section>
+
+        <div class="dash-grid">
+          <section class="dash-card">
+            <div class="dash-card__head">
+              <h2>Acessos × Solicitações WhatsApp</h2>
+              <div class="dash-legend">
+                <span><i class="dash-dot dash-dot--views"></i>Acessos</span>
+                <span><i class="dash-dot dash-dot--wa"></i>WhatsApp</span>
+              </div>
+            </div>
+            <div class="chart-wrap" id="chart-traffic"></div>
+          </section>
+
+          <section class="dash-card">
+            <div class="dash-card__head">
+              <h2>Peças por categoria</h2>
+            </div>
+            <div class="bar-list" id="chart-categories"></div>
+          </section>
+        </div>
+
+        <div class="dash-grid dash-grid--equal">
+          <section class="dash-card">
+            <div class="dash-card__head">
+              <h2>Peças em evidência (métricas)</h2>
+            </div>
+            <div id="top-items"></div>
+          </section>
+
+          <section class="dash-card">
+            <div class="dash-card__head">
+              <h2>Saúde do acervo</h2>
+              <a class="text-link" href="/admin/manage.html">Revisar no CMS →</a>
+            </div>
+            <div class="health-list" id="catalog-health"></div>
+          </section>
+        </div>
+
+        <div class="dash-grid dash-grid--equal">
+          <section class="dash-card">
+            <div class="dash-card__head">
+              <h2>Últimas peças cadastradas</h2>
+            </div>
+            <div id="latest-items"></div>
+          </section>
+
+          <section class="dash-card">
+            <div class="dash-card__head">
+              <h2>Atividade administrativa</h2>
+            </div>
+            <div id="act"></div>
+          </section>
+        </div>
       </div>
     </section>
   </main>

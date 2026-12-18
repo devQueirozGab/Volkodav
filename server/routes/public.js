@@ -1,9 +1,10 @@
 import { Router } from 'express';
-import { anon } from '../lib/supabase.js';
+import { anon, service } from '../lib/supabase.js';
 export const publicRouter = Router();
 const fail = res => res.status(500).json({ error: 'Erro ao carregar dados.' });
 const cachePublic = res => res.set('Cache-Control', 'no-store');
 const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const validEvents = new Set(['page_view', 'item_view', 'whatsapp_request']);
 
 publicRouter.get('/categories', async (_q, res) => {
   const { data, error } = await anon.from('categories').select('*').order('sort_order');
@@ -41,4 +42,24 @@ publicRouter.get('/items/:id', async (req, res) => {
   if (!data) return res.status(404).json({ error: 'Não encontrado.' });
   cachePublic(res);
   res.json(data);
+});
+
+// Registro anônimo de métricas (sem IP nem dados pessoais).
+publicRouter.post('/track', async (req, res) => {
+  const eventType = typeof req.body?.event_type === 'string' ? req.body.event_type : '';
+  if (!validEvents.has(eventType)) return res.status(204).end();
+  const path = typeof req.body?.path === 'string' ? req.body.path.slice(0, 120) : '';
+  const itemId = typeof req.body?.item_id === 'string' && uuidRe.test(req.body.item_id) ? req.body.item_id : null;
+  const itemName = typeof req.body?.item_name === 'string' ? req.body.item_name.trim().slice(0, 120) : '';
+  try {
+    await service.from('analytics_events').insert({
+      event_type: eventType,
+      path,
+      item_id: itemId,
+      item_name: itemName
+    });
+  } catch {
+    // Falha silenciosa para nunca atrapalhar a navegação (ex.: migration ainda não executada).
+  }
+  res.status(204).end();
 });

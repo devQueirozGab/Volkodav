@@ -1,4 +1,4 @@
-import { api, esc, setupMenu, toast } from './app.js';
+import { api, esc, setupMenu, toast, trackEvent } from './app.js';
 import { ensureUiLibraries, loadScript } from './libraries.js';
 import { addToCart } from './cart.js';
 
@@ -10,6 +10,7 @@ const formatPrice = cents => new Intl.NumberFormat('pt-BR', { style: 'currency',
 try {
   if (!id) throw new Error();
   const item = await api(`/api/items/${encodeURIComponent(id)}`);
+  trackEvent('item_view', { item_id: item.id, item_name: item.name });
   const images = [item.main_image, ...(item.gallery || [])].filter(Boolean);
   const options = Array.isArray(item.options) ? item.options.filter(option => option?.name && Array.isArray(option.values) && option.values.length) : [];
   const buyBox = item.price_cents > 0 ? `<form id="buy-form" class="buy-box"><div class="buy-price"><span class="mono">VALOR</span><strong>${formatPrice(item.price_cents)}</strong></div>${options.map(option => `<label>${esc(option.name)}<select name="option:${esc(option.name)}">${option.values.map(value => `<option value="${esc(value)}">${esc(value)}</option>`).join('')}</select></label>`).join('')}<label class="buy-quantity">QUANTIDADE <select name="quantity">${[1,2,3,4,5].map(value => `<option value="${value}">${value}</option>`).join('')}</select></label><button class="btn" type="submit">Adicionar à seleção <span>+</span></button></form>` : '<div class="buy-box unavailable"><span class="mono">DISPONIBILIDADE</span><strong>PEÇA SOB ENCOMENDA</strong><p>Consulte prazos de forja, estoque e personalização pelo nosso atendimento.</p></div>';
