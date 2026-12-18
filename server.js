@@ -9,6 +9,7 @@ import { publicRouter } from './server/routes/public.js';
 import { authRouter } from './server/routes/auth.js';
 import { adminRouter } from './server/routes/admin.js';
 import { accessRouter } from './server/access-gate.js';
+import { requireAdminPage } from './server/middleware.js';
 import { supabaseConfigured } from './server/lib/supabase.js';
 const app = express();
 app.set('trust proxy', 1); // atrás do Cloudflare
@@ -38,6 +39,7 @@ const accessVerifyLimit = rateLimit({
 });
 app.use(accessRouter(express, accessVerifyLimit));
 app.use('/api', publicRouter);
+app.get(['/admin', '/admin/', '/admin/index.html', '/admin/manage.html'], requireAdminPage);
 app.use(express.static(path.join(path.dirname(fileURLToPath(import.meta.url)), 'public')));
 app.use((_q, res) => res.status(404).json({ error: 'Não encontrado.' }));
 app.use((err, _q, res, _n) => { if (err?.type === 'entity.too.large') return res.status(413).json({ error: 'Arquivo excede o limite permitido.' }); if (err?.type === 'entity.parse.failed') return res.status(400).json({ error: 'Requisição inválida.' }); console.error(err); res.status(500).json({ error: 'Erro interno.' }); });
