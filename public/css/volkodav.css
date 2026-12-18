@@ -237,7 +237,7 @@ html, body {
 }
 .vd-hero__title {
   margin: 0;
-  font: 800 clamp(3.8rem, 7.6vw, 7.4rem)/0.88 var(--hd);
+  font: 800 clamp(3.8rem, 7.6vw, 7.4rem)/1.02 var(--hd);
   letter-spacing: 0.015em;
   text-transform: uppercase;
   color: var(--fg);
@@ -435,6 +435,7 @@ footer {
   font-family: var(--hd);
   font-weight: 800;
   letter-spacing: 0.02em;
+  line-height: 1.04;
 }
 .split-heading h2 em,
 .catalog-hero h1 em,
